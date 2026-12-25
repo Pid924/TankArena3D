@@ -1,7 +1,7 @@
 # Tank Arena 3D
 
-An original top-down 3D tank shooter made with **Godot 4.3**. It runs in the browser (GitHub Pages), no install needed.
-Everything (tanks, walls, effects, textures) is generated in code from primitive meshes, so the project has no external assets.
+An original top-down 3D tank shooter made with **three.js** (plain JavaScript modules, no build step). It runs in the browser (GitHub Pages), no install needed.
+Everything (tanks, walls, effects, textures, icons, sounds) is generated in code from primitive meshes, so the project has no external assets apart from the Noto Sans Thai font and a vendored copy of three.js.
 
 ## How to play
 
@@ -64,7 +64,7 @@ enemy or item, shoots through brick walls, fires at enemies lined up on its row 
 column, and shoots down enemy bullets flying at it. When only one human plays,
 both key sets and touch control that human's tank. With no human players the game
 runs as a demo: press any key or click to go back to the menu.
-Headless check: `godot --headless --fixed-fps 60 --script res://tests/demo_test.gd -- <level index> <seconds>`.
+Headless check: `node tests/run.cjs demo <level index> <seconds>`.
 
 ## Bullets
 
@@ -77,16 +77,23 @@ All sound effects and jingles are synthesized in code at startup (`scripts/sfx.g
 
 ## Development
 
-Open the folder in Godot 4.3 and press F5. Levels are text maps at the top of `scripts/main.gd` (legend in the comments), so adding a level means adding a new entry to `LEVELS` and a `lv_N` name in `scripts/i18n.gd`. All game text lives in `scripts/i18n.gd`. Thai text uses Noto Sans Thai (`fonts/`, SIL Open Font License).
-
-Run the headless smoke test:
-
 ```
-godot --headless --fixed-fps 60 --script res://tests/smoke_test.gd
+python3 -m http.server 8000      # then open http://localhost:8000
+npm install && npx playwright install chromium
+npm test                         # gameplay smoke test in headless Chromium
+node tests/run.cjs demo 0 90     # let the CPU play level 1 for 90 s
 ```
+
+| File | What it does |
+|---|---|
+| `js/main.js` | Game manager: levels, physics, items, menus, HUD, minimap, camera |
+| `js/tank.js` | Player/enemy tanks, enemy AI and the CPU player |
+| `js/levels.js` | The 10 maps and enemy lists |
+| `js/i18n.js` | All text in Thai, English, German and Dutch |
+| `js/icons.js`, `js/sfx.js` | Procedural item icons/flags and synthesized sounds |
+| `vendor/three.module.min.js` | three.js r170 |
 
 ## Deployment
 
-`.github/workflows/deploy.yml` exports the web build with headless Godot and publishes it to GitHub Pages on every push to `main`.
-The export uses the single-threaded web template, because GitHub Pages cannot send the COOP/COEP headers that threaded builds need.
-In the repository settings, **Pages → Source** must be set to **GitHub Actions**.
+`.github/workflows/deploy.yml` runs the smoke test on every push to `main` and publishes
+the static files to GitHub Pages. Repository Settings → Pages → Source should be "GitHub Actions".

@@ -1,0 +1,124 @@
+@font-face {
+  font-family: "Noto Sans Thai UI";
+  src: url("fonts/NotoSansThai.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --panel: rgba(15, 20, 26, 0.88);
+  --border: rgba(77, 204, 153, 0.8);
+  --btn: rgba(40, 44, 52, 0.85);
+  --btn-hover: rgba(62, 68, 80, 0.95);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #29333d;
+  color: #fff;
+  font-family: "Noto Sans Thai UI", system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage canvas { display: block; outline: none; }
+
+#overlay { position: fixed; inset: 0; pointer-events: none; }
+
+#hud, #msg {
+  position: fixed;
+  pointer-events: none;
+  white-space: pre-line;
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 6px #000;
+}
+
+#hud { left: 16px; top: 40px; font-size: 17px; line-height: 1.45; }
+
+#msg {
+  left: 50%;
+  top: 110px;
+  transform: translateX(-50%);
+  width: min(900px, calc(100vw - 32px));
+  text-align: center;
+  font-size: 32px;
+}
+
+#menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#menu[hidden], #msg[hidden] { display: none; }
+
+#menu-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(908px, 100%);
+  margin: auto;
+  padding: 24px;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+
+.mtext { width: 100%; text-align: center; white-space: pre-line; line-height: 1.5; }
+.mtext.title { letter-spacing: 1px; }
+
+.mbtn {
+  width: min(380px, 100%);
+  min-height: 50px;
+  font: inherit;
+  font-size: 24px;
+  color: #fff;
+  background: var(--btn);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mbtn:hover { background: var(--btn-hover); }
+.mbtn:focus-visible, .mbtn:focus { outline: none; border-color: #e6e6e6; }
+
+.flags { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.flag {
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  filter: brightness(0.55);
+  transition: transform 0.1s;
+}
+.flag canvas { width: 72px; height: 48px; }
+.flag.speaker { filter: none; }
+.flag.speaker canvas { width: 48px; height: 48px; }
+.flag.on { filter: none; transform: scale(1.12); }
+.flag:focus { outline: none; border-color: #e6e6e6; }
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 400px));
+  gap: 6px 14px;
+  justify-content: center;
+}
+.brief-cell { display: flex; gap: 10px; align-items: center; font-size: 15px; line-height: 1.45; }
+.brief-cell b { font-weight: normal; }
+.swatch { flex: none; width: 26px; height: 26px; }
+
+@media (max-width: 760px) {
+  #menu-box { padding: 16px; }
+  .brief-grid { grid-template-columns: minmax(0, 1fr); }
+  .mtext.title { font-size: 34px !important; }
+  #msg { font-size: 24px; top: 170px; }
+  #hud { font-size: 14px; }
+}
