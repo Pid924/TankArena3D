@@ -326,10 +326,11 @@ export class Tank {
   }
 
   updateWaterPass() {
-    // Can this tank drive on water right now? Never switch it off while still touching water.
+    // Can this tank drive on water right now? Never switch it off while still touching water...
     const m = this.main;
     if (m.canPassWater(this)) this.waterPass = true;
-    else if (this.waterPass && !this.touchingWater()) this.waterPass = false;
+    // ...and never on an island: keep floating until back on land that joins the mainland
+    else if (this.waterPass && !this.touchingWater() && !m.isStranded(this.pos.x, this.pos.z)) this.waterPass = false;
     this.floater.visible =
       this.waterPass && this.kind !== "hover" && (!this.isPlayer || m.amphibiousT > 3 || m.amphibiousT <= 0 || fmod(m.amphibiousT, 0.3) < 0.18);
   }
@@ -362,7 +363,7 @@ export class Tank {
       if (this.weapon < 3) return -1;
       cost = 6;
     } else if (t === "W") {
-      if (m.amphibiousT < 2) return -1;
+      if (m.amphibiousT < 2 && !this.waterPass) return -1;
     } else if (!".GIH><^v".includes(t)) return -1;
     for (const mi of m.mines) if (mi.cx === x && mi.cy === y) cost += 25;
     return cost;

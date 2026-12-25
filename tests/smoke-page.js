@@ -79,6 +79,18 @@ export function runSmoke(g) {
   step(30);
   g.input.down.delete("ArrowUp");
   check(g.cellAt(p2.pos.x, p2.pos.z) !== "W", "water blocks tanks without the item");
+  // the item runs out while on a small island: the tank must still be able to drive off it
+  p1.pos.set(1.5, 0, 14.5); // level 1: bush island "WGW"
+  p1.vel.set(0, 0, 0);
+  p1.waterPass = true;
+  g.amphibiousT = 0;
+  step(5);
+  check(p1.waterPass, "tank on an island keeps floating after the item ends");
+  g.input.down.add("KeyW");
+  step(60);
+  g.input.down.delete("KeyW");
+  step(5);
+  check(p1.pos.z < 13 && !p1.waterPass, `tank drives off the island back to land (z=${p1.pos.z.toFixed(2)})`);
   // step on the mine with full shield: mine is used up, no damage
   p2.pos.set(15.5, 0, 16.5);
   step(10);

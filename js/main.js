@@ -671,6 +671,25 @@ class Game {
     return best;
   }
 
+  /** Is this land cut off by water (an island), so a tank there could never drive out? */
+  isStranded(x, z) {
+    const sx = Math.floor(x), sz = Math.floor(z);
+    const goals = new Set([this.playerSpawn, ...this.enemySpawns].map(([gx, gz]) => gz * 64 + gx));
+    const seen = new Set([sz * 64 + sx]);
+    const queue = [[sx, sz]];
+    while (queue.length) {
+      const [cx, cz] = queue.pop();
+      if (goals.has(cz * 64 + cx)) return false;
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx, nz = cz + dz, k = nz * 64 + nx;
+        if (seen.has(k) || "W#S".includes(this.cell(nx, nz))) continue;
+        seen.add(k);
+        queue.push([nx, nz]);
+      }
+    }
+    return true;
+  }
+
   canPassWater(t) {
     if (t.isPlayer) return this.amphibiousT > 0;
     return t.kind === "hover" || this.enemyAmphT > 0;
