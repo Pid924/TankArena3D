@@ -93,6 +93,12 @@ node tests/run.cjs demo 0 90     # let the CPU play level 1 for 90 s
 | `js/icons.js`, `js/sfx.js` | Procedural item icons/flags and synthesized sounds |
 | `vendor/three.module.min.js` | three.js r170 |
 
+## Versions
+
+The version shown at the bottom of the title screen comes from `js/version.js`
+(bump `VERSION` for each release); the deploy adds the commit id, e.g. `v2.1.0 (a1b2c3d)`.
+1.x were the Godot builds, 2.0 the move to three.js, 2.1 adds the version number and the island fix.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` runs the smoke test on every push to `main` and publishes

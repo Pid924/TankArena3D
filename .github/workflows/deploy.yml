@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html style.css icon.svg js vendor fonts _site/
+          sed -i "s/__BUILD__/${GITHUB_SHA::7}/" _site/js/version.js
 
       - uses: actions/upload-pages-artifact@v3
         with:

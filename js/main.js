@@ -5,6 +5,7 @@ import { LEVELS } from "./levels.js";
 import { LANGS, LANG_NAMES, t as translate } from "./i18n.js";
 import { itemIcon, flagIcon, speakerIcon } from "./icons.js";
 import { Sfx } from "./sfx.js";
+import { VERSION, BUILD } from "./version.js";
 import { Input } from "./input.js";
 import { Tank, KIND_COLORS, KIND_HP, RADIUS, col } from "./tank.js";
 
@@ -34,6 +35,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const fmod = (a, b) => ((a % b) + b) % b;
 const css = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
 const lighten = (c, k) => c.map((v) => v + (1 - v) * k);
+const versionText = () => "v" + VERSION + (BUILD.startsWith("__") ? " (dev)" : ` (${BUILD})`);
 const backOut = (k) => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2;
 
 class Game {
@@ -471,6 +473,7 @@ class Game {
     row.appendChild(snd);
     this.menuBox.appendChild(row);
     this.menuText(this.tr("controls_1p") + "\n" + this.tr("controls_2p") + "\n" + this.tr("controls_mute"), 15, css([0.8, 0.85, 0.9]));
+    this.menuText(versionText(), 13, css([0.55, 0.62, 0.68])).classList.add("version");
     this.focusButton(focusIdx);
   }
 

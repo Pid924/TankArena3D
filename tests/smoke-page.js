@@ -17,6 +17,7 @@ export function runSmoke(g) {
   };
 
   check(g.state === "title", "starts on title screen");
+  check(/^v\d+\.\d+\.\d+/.test(document.querySelector("#menu-box .version")?.textContent ?? ""), "title shows the version number");
   check(document.querySelectorAll("#menu-box .flag").length === 5, "title has 4 flag buttons and a speaker button");
   g.startGame(2);
   check(g.state === "brief", "briefing screen before the level");
